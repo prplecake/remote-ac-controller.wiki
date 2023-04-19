@@ -8,6 +8,7 @@ Install lirc:
 ```shell
 sudo apt install lirc
 ```
+
 Copy the remote config to lirc, from the repo root:
 
 ```shell
@@ -23,10 +24,11 @@ up `/boot/config.txt` in your favorite editor and find the following lines:
 #dtoverlay=gpio-ir-tx,gpio_pin=18
 ```
 
-Uncomment the `tx` line (we don't need to receive) and make sure the correct 
-GPIO pin is configured. According to my 
-[schematic](https://github.com/prplecake/remote-ac-controller/wiki/Schematic)
-, that's GPIO pin 17 for me. 
+Uncomment the `tx` line (we don't need to receive) and make sure the correct
+GPIO pin is configured. According to my [schematic][schematic], that's GPIO 
+pin 17 for me.
+
+[schematic]:https://github.com/prplecake/remote-ac-controller/wiki/Schematic
 
 **Note:** The GPIO pin number is not the pin location on the Pi.
 
@@ -38,5 +40,5 @@ driver          = default
 device          = auto
 ```
 
-Reboot your Pi, and you should be able to send IR codes from 
+Reboot your Pi, and you should be able to send IR codes from
 remote-ac-controller!
